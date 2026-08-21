@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Eksplorasi IX · Asesmen Pendidikan</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <style>
+        /* ============================================================
+           ROOT VARIABLES & RESET
+           ============================================================ */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #4f46e5;
+            --accent: #06b6d4;
+            --accent-light: #a5f3fc;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --text-light: #94a3b8;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.25s ease;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY
+           ============================================================ */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .display-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+        }
+        @media (min-width: 768px) {
+            .display-title {
+                font-size: 3rem;
+            }
+        }
+
+        .text-muted-custom {
+            color: var(--text-muted);
+        }
+        .text-light-custom {
+            color: var(--text-light);
+        }
+
+        /* ============================================================
+           LAYOUT HELPERS
+           ============================================================ */
+        .app-container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 16px 100px 16px;
+        }
+        @media (min-width: 768px) {
+            .app-container {
+                padding: 0 24px 120px 24px;
+                max-width: 720px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .app-container {
+                max-width: 820px;
+                padding: 0 32px 140px 32px;
+            }
+        }
+
+        .section-panel {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            transition: box-shadow var(--transition);
+        }
+        @media (min-width: 768px) {
+            .section-panel {
+                padding: 32px 28px;
+                margin-bottom: 28px;
+            }
+        }
+
+        .section-panel:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ============================================================
+           NAVBAR
+           ============================================================ */
+        .app-navbar {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .app-navbar .navbar-brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+            letter-spacing: -0.03em;
+        }
+        .app-navbar .navbar-brand i {
+            font-size: 1.4rem;
+            margin-right: 6px;
+        }
+        .app-navbar .nav-link {
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: background var(--transition), color var(--transition);
+        }
+        .app-navbar .nav-link:hover,
+        .app-navbar .nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .app-navbar .nav-link i {
+            margin-right: 4px;
+        }
+
+        /* ============================================================
+           BUTTONS
+           ============================================================ */
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+            box-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+            width: 100%;
+            font-size: 1rem;
+        }
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+            color: #fff;
+        }
+        .btn-primary-custom:active {
+            transform: scale(0.97);
+        }
+        .btn-primary-custom:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            transform: none;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition), color var(--transition), transform 0.15s;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .btn-outline-custom:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-outline-custom:active {
+            transform: scale(0.97);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition), color var(--transition);
+        }
+        .btn-ghost:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-success-custom {
+            background: #059669;
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition), transform 0.15s;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .btn-success-custom:hover {
+            background: #047857;
+            color: #fff;
+        }
+        .btn-success-custom:active {
+            transform: scale(0.97);
+        }
+
+        /* ============================================================
+           PROGRESS BAR
+           ============================================================ */
+        .progress-wrapper {
+            margin-bottom: 20px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .progress-custom {
+            height: 6px;
+            border-radius: 12px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .progress-custom .progress-bar-custom {
+            height: 100%;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           QUESTION CARD
+           ============================================================ */
+        .question-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 768px) {
+            .question-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        .option-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            background: #fff;
+            cursor: pointer;
+            transition: border-color var(--transition), background var(--transition), transform 0.12s;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .option-item:hover {
+            border-color: var(--primary);
+            background: #f8faff;
+        }
+        .option-item:active {
+            transform: scale(0.98);
+        }
+        .option-item .option-radio {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color var(--transition), background var(--transition);
+        }
+        .option-item .option-radio .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: transparent;
+            transition: background var(--transition);
+        }
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .option-item.selected .option-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .option-item.selected .option-radio .dot {
+            background: #fff;
+        }
+        .option-item .option-label {
+            font-weight: 500;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        /* ============================================================
+           TRANSITION PAGE
+           ============================================================ */
+        .transition-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+        .transition-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+        .transition-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 400px;
+            margin: 8px auto 0;
+        }
+
+        /* ============================================================
+           IDENTITY FORM
+           ============================================================ */
+        .form-label-custom {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .form-control-custom {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            width: 100%;
+            background: #fff;
+        }
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            outline: none;
+        }
+        .form-control-custom::placeholder {
+            color: var(--text-light);
+        }
+        .form-text-custom {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .form-error {
+            color: #dc2626;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 4px;
+            display: none;
+        }
+        .form-error.show {
+            display: block;
+        }
+
+        /* ============================================================
+           RESULT CARDS
+           ============================================================ */
+        .result-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 16px;
+        }
+        .result-card .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+        }
+        .result-card .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .result-card .sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .top-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--accent);
+            margin-bottom: 12px;
+            transition: transform 0.15s;
+        }
+        .top-card:hover {
+            transform: translateX(4px);
+        }
+        .top-card .rank {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.04em;
+        }
+        .top-card .name {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .top-card .reason {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .top-card:nth-child(1) {
+            border-left-color: #f59e0b;
+        }
+        .top-card:nth-child(2) {
+            border-left-color: #94a3b8;
+        }
+        .top-card:nth-child(3) {
+            border-left-color: #cd7f32;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 2px 4px 2px 0;
+        }
+
+        .reflection-textarea {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            font-size: 1rem;
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            font-family: var(--font);
+        }
+        .reflection-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            outline: none;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 480px) {
+            .checkbox-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: border-color var(--transition), background var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #fff;
+        }
+        .checkbox-item:hover {
+            border-color: var(--primary);
+        }
+        .checkbox-item.checked {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+        .checkbox-item .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition);
+            font-size: 0.7rem;
+            color: #fff;
+        }
+        .checkbox-item.checked .check-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .checkbox-item.checked .check-icon::after {
+            content: "✓";
+        }
+
+        /* ============================================================
+           CHARTS WRAPPER
+           ============================================================ */
+        .chart-wrapper {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+        }
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 280px;
+        }
+        .chart-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        /* ============================================================
+           LANDING HERO
+           ============================================================ */
+        .hero-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.15;
+            position: absolute;
+            right: -10px;
+            top: -10px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.03em;
+        }
+        .hero-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .hero-stat i {
+            color: var(--primary);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .app-footer {
+            text-align: center;
+            padding: 24px 16px 16px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        .app-footer strong {
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           RESPONSIVE TWEAKS
+           ============================================================ */
+        @media (max-width: 480px) {
+            .section-panel {
+                padding: 18px 14px;
+                border-radius: 16px;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .option-item {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+            .option-item .option-label {
+                font-size: 0.85rem;
+            }
+            .display-title {
+                font-size: 1.8rem;
+            }
+            .btn-primary-custom,
+            .btn-outline-custom,
+            .btn-success-custom {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+            .checkbox-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .app-container {
+                padding: 0 10px 80px 10px;
+            }
+            .section-panel {
+                padding: 14px 10px;
+            }
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+           UTILITY
+           ============================================================ */
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-up {
+            animation: slideUp 0.35s ease forwards;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        .gap-3 {
+            gap: 1rem;
+        }
+
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 8px;
+        }
+
+        /* print styles */
+        @media print {
+            .app-navbar,
+            .app-footer,
+            .no-print {
+                display: none !important;
+            }
+            .app-container {
+                max-width: 100% !important;
+                padding: 20px !important;
+            }
+            .section-panel {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            .btn-primary-custom,
+            .btn-outline-custom,
+            .btn-success-custom,
+            .btn-ghost {
+                display: none !important;
+            }
+            .chart-wrapper canvas {
+                max-height: 200px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="app-navbar no-print">
+        <div class="container-fluid" style="max-width:820px;padding:0 16px;">
+            <div class="d-flex align-items-center justify-content-between">
+                <a class="navbar-brand d-flex align-items-center" href="#" id="navBrand">
+                    <i class="bi bi-compass"></i> Eksplorasi IX
+                </a>
+                <div class="d-flex gap-2 d-none d-sm-flex">
+                    <button class="nav-link active" id="navHome" data-section="landing"><i class="bi bi-house"></i> Beranda</button>
+                    <button class="nav-link" id="navAssessment" data-section="identity"><i class="bi bi-clipboard-check"></i> Asesmen</button>
+                    <button class="nav-link" id="navResult" data-section="result"><i class="bi bi-bar-chart"></i> Hasil</button>
+                </div>
+                <button class="btn btn-sm btn-ghost d-sm-none" id="mobileMenuToggle" aria-label="Menu">
+                    <i class="bi bi-list" style="font-size:1.6rem;"></i>
+                </button>
+            </div>
+            <!-- mobile menu -->
+            <div class="d-sm-none mt-2 hidden-section" id="mobileMenu">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="nav-link active" data-section="landing"><i class="bi bi-house"></i> Beranda</button>
+                    <button class="nav-link" data-section="identity"><i class="bi bi-clipboard-check"></i> Asesmen</button>
+                    <button class="nav-link" data-section="result"><i class="bi bi-bar-chart"></i> Hasil</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    MAIN APP
+    ============================================================ -->
+    <main class="app-container" id="appContainer">
+
+        <!-- ==========================================================
+        SECTION: LANDING
+        ========================================================== -->
+        <section id="section-landing" class="section-panel fade-in" style="position:relative;overflow:hidden;">
+            <div class="hero-icon"><i class="bi bi-compass-fill"></i></div>
+            <div class="mb-3">
+                <span class="hero-badge"><i class="bi bi-mortarboard"></i> Untuk Siswa Kelas IX</span>
+            </div>
+            <h1 class="display-title text-balance">Kenali Dirimu,<br />Tentukan Langkahmu</h1>
+            <p class="text-muted-custom fs-5 mt-2" style="font-weight:400;">
+                Asesmen Eksplorasi Pendidikan Setelah SMP
+            </p>
+            <p class="text-muted-custom mt-3" style="font-size:1.05rem;max-width:500px;">
+                Setiap siswa memiliki minat, kekuatan, dan tujuan yang berbeda. Asesmen ini membantu kamu
+                mengenali diri dan mengeksplorasi pilihan pendidikan setelah SMP.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-3">
+                <div class="hero-stat"><i class="bi bi-clock"></i> ±30–40 menit</div>
+                <div class="hero-stat"><i class="bi bi-check-circle"></i> Tidak ada jawaban benar atau salah</div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary-custom" id="landingStartBtn">
+                    <i class="bi bi-arrow-right-circle me-2"></i> MULAI ASESMEN
+                </button>
+            </div>
+            <p class="text-muted-custom mt-3" style="font-size:0.85rem;font-style:italic;">
+                Tidak ada jawaban benar atau salah pada bagian minat. Jawablah sesuai dengan dirimu.
+            </p>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: IDENTITY
+        ========================================================== -->
+        <section id="section-identity" class="section-panel hidden-section slide-up">
+            <h3 class="mb-1">Identitas Siswa</h3>
+            <p class="text-muted-custom" style="font-size:0.95rem;">Data ini digunakan untuk menampilkan hasil asesmen.</p>
+            <hr class="my-3" />
+            <form id="identityForm" novalidate>
+                <div class="mb-3">
+                    <label class="form-label-custom" for="inputName">Nama Lengkap</label>
+                    <input type="text" class="form-control-custom" id="inputName" placeholder="Masukkan nama lengkap" required autocomplete="name" />
+                    <div class="form-error" id="nameError">Nama harus diisi.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-custom" for="inputClass">Kelas</label>
+                    <input type="text" class="form-control-custom" id="inputClass" placeholder="Contoh: IX-A" required />
+                    <div class="form-error" id="classError">Kelas harus diisi.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label-custom" for="inputSchool">Sekolah</label>
+                    <input type="text" class="form-control-custom" id="inputSchool" placeholder="Nama sekolah" required />
+                    <div class="form-error" id="schoolError">Sekolah harus diisi.</div>
+                </div>
+                <button type="submit" class="btn btn-primary-custom" id="identitySubmitBtn">
+                    <i class="bi bi-arrow-right me-2"></i> Lanjutkan
+                </button>
+            </form>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: INSTRUCTIONS
+        ========================================================== -->
+        <section id="section-instructions" class="section-panel hidden-section slide-up">
+            <h3 class="mb-2">Sebelum Mulai</h3>
+            <p class="text-muted-custom" style="font-size:0.95rem;">Bacalah dengan saksama.</p>
+            <hr class="my-3" />
+            <ul class="list-unstyled" style="display:flex;flex-direction:column;gap:10px;">
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">1</span>
+                    <span>Jawablah dengan <strong>jujur</strong> sesuai dengan dirimu sendiri.</span>
+                </li>
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">2</span>
+                    <span>Tidak perlu membandingkan jawaban dengan teman.</span>
+                </li>
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">3</span>
+                    <span>Pada bagian minat, <strong>tidak ada jawaban benar atau salah</strong>.</span>
+                </li>
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">4</span>
+                    <span>Kerjakan dengan <strong>tenang</strong> dan fokus.</span>
+                </li>
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">5</span>
+                    <span>Jangan memilih jawaban hanya karena terlihat <strong>"bagus"</strong>.</span>
+                </li>
+                <li style="display:flex;gap:12px;align-items:flex-start;">
+                    <span style="background:var(--primary-light);color:var(--primary);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">6</span>
+                    <span>Hasil asesmen <strong>bukan keputusan final</strong> tentang SMA/SMK.</span>
+                </li>
+            </ul>
+            <button class="btn btn-primary-custom mt-3" id="instructionsReadyBtn">
+                <i class="bi bi-check-circle me-2"></i> Saya Siap Mulai
+            </button>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: ASSESSMENT (dynamic)
+        ========================================================== -->
+        <section id="section-assessment" class="hidden-section">
+            <!-- progress bar -->
+            <div class="progress-wrapper">
+                <div class="progress-label">
+                    <span id="assessmentSectionLabel">Minat</span>
+                    <span id="assessmentProgressText">0%</span>
+                </div>
+                <div class="progress-custom">
+                    <div class="progress-bar-custom" id="assessmentProgressBar" style="width:0%;"></div>
+                </div>
+                <div class="d-flex justify-content-between mt-1" style="font-size:0.75rem;color:var(--text-light);">
+                    <span id="assessmentQuestionCounter">0 dari 0</span>
+                    <span id="assessmentSectionCounter">Bagian 1 / 6</span>
+                </div>
+            </div>
+
+            <!-- question card -->
+            <div class="section-panel" id="assessmentQuestionCard">
+                <div id="assessmentQuestionContent">
+                    <!-- rendered by JS -->
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <button class="btn btn-ghost flex-fill" id="assessmentPrevBtn" disabled>
+                        <i class="bi bi-chevron-left me-1"></i> Sebelumnya
+                    </button>
+                    <button class="btn btn-primary-custom flex-fill" id="assessmentNextBtn" disabled>
+                        Berikutnya <i class="bi bi-chevron-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: TRANSITION
+        ========================================================== -->
+        <section id="section-transition" class="section-panel hidden-section slide-up" style="text-align:center;padding:40px 20px;">
+            <div class="transition-icon"><i class="bi bi-arrow-right-circle-fill"></i></div>
+            <h3 class="transition-title" id="transitionTitle">Bagian Berikutnya</h3>
+            <p class="transition-desc" id="transitionDesc">Mari lanjutkan eksplorasi dirimu.</p>
+            <button class="btn btn-primary-custom mt-4" id="transitionStartBtn" style="max-width:300px;margin:24px auto 0;">
+                <i class="bi bi-play-circle me-2"></i> Mulai Bagian
+            </button>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: REFLEKSI (open-ended)
+        ========================================================== -->
+        <section id="section-refleksi" class="section-panel hidden-section slide-up">
+            <h3 class="mb-1">Refleksi Diri</h3>
+            <p class="text-muted-custom" style="font-size:0.95rem;">Tuliskan jawabanmu dengan jujur.</p>
+            <hr class="my-3" />
+            <div id="refleksiQuestions">
+                <!-- rendered by JS -->
+            </div>
+            <button class="btn btn-primary-custom mt-3" id="refleksiSubmitBtn">
+                <i class="bi bi-check-circle me-2"></i> Lihat Hasil Asesmen
+            </button>
+        </section>
+
+        <!-- ==========================================================
+        SECTION: RESULT
+        ========================================================== -->
+        <section id="section-result" class="hidden-section slide-up">
+            <!-- header -->
+            <div class="section-panel" style="text-align:center;border-bottom:4px solid var(--primary);">
+                <h2 class="display-title" style="font-size:2rem;">📋 Profil Eksplorasi Saya</h2>
+                <p class="text-muted-custom" style="font-size:1rem;font-weight:400;">
+                    Hasil ini membantu kamu mengenali diri, <strong>bukan menentukan masa depanmu</strong>.
+                </p>
+                <div class="mt-2" style="font-size:0.9rem;color:var(--text-muted);">
+                    <span id="resultNameDisplay">—</span> · <span id="resultClassDisplay">—</span> · <span id="resultSchoolDisplay">—</span>
+                </div>
+            </div>
+
+            <!-- ringkasan profil -->
+            <div class="row g-3 mt-1">
+                <div class="col-12 col-md-6">
+                    <div class="result-card">
+                        <div class="label">Minat Utama</div>
+                        <div class="value" id="resultMinatUtama">—</div>
+                        <div class="sub" id="resultMinatTingkat">Tingkat: —</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="result-card">
+                        <div class="label">Kesiapan Memilih</div>
+                        <div class="value" id="resultKesiapan">—</div>
+                        <div class="sub">Berdasarkan jawabanmu</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- grafik radar -->
+            <div class="chart-wrapper">
+                <div class="chart-title"><i class="bi bi-radar me-2"></i> Profil Minat</div>
+                <canvas id="radarChart" width="400" height="280"></canvas>
+            </div>
+
+            <!-- grafik potensi -->
+            <div class="chart-wrapper">
+                <div class="chart-title"><i class="bi bi-bar-chart-fill me-2"></i> Potensi yang Terlihat</div>
+                <canvas id="barChart" width="400" height="260"></canvas>
+            </div>
+
+            <!-- potensi list -->
+            <div class="section-panel">
+                <h5 class="mb-2">Potensi yang Terlihat</h5>
+                <div id="resultPotensiList" class="d-flex flex-wrap gap-1">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+
+            <!-- preferensi aktivitas -->
+            <div class="section-panel">
+                <h5 class="mb-2">Preferensi Aktivitas</h5>
+                <p id="resultPreferensi" class="text-muted-custom" style="font-size:1rem;">—</p>
+            </div>
+
+            <!-- TOP 3 bidang -->
+            <div class="section-panel">
+                <h5 class="mb-3">🏆 Top 3 Bidang yang Layak Dieksplorasi</h5>
+                <div id="resultTop3">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+
+            <!-- SMA / SMK -->
+            <div class="section-panel">
+                <h5 class="mb-2">Pilihan Pendidikan yang Bisa Kamu Eksplorasi</h5>
+                <div class="row g-3 mt-1">
+                    <div class="col-12 col-sm-6">
+                        <div class="result-card" style="border-left-color:#2563eb;">
+                            <h6 style="font-weight:700;color:var(--primary);">SMA</h6>
+                            <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">
+                                Cocok dieksplorasi jika kamu ingin memperluas pembelajaran akademik dan
+                                masih ingin mempertimbangkan berbagai bidang pendidikan lanjutan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="result-card" style="border-left-color:#059669;">
+                            <h6 style="font-weight:700;color:#059669;">SMK</h6>
+                            <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">
+                                Cocok dieksplorasi jika kamu tertarik mendalami kompetensi tertentu
+                                melalui pembelajaran yang lebih vokasional dan praktik.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-muted-custom mt-2" style="font-size:0.85rem;font-style:italic;">
+                    Keduanya memiliki jalur dan peluang masing-masing. Gunakan hasil asesmen ini
+                    sebagai salah satu bahan pertimbangan.
+                </p>
+            </div>
+
+            <!-- refleksi hasil -->
+            <div class="section-panel">
+                <h5 class="mb-2">Setelah melihat hasil ini…</h5>
+                <p class="text-muted-custom" style="font-size:0.95rem;">Apakah hasil ini sesuai dengan dirimu?</p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button class="btn btn-outline-custom flex-fill result-feedback-btn" data-value="Ya, cukup sesuai">Ya, cukup sesuai</button>
+                    <button class="btn btn-outline-custom flex-fill result-feedback-btn" data-value="Sebagian sesuai">Sebagian sesuai</button>
+                    <button class="btn btn-outline-custom flex-fill result-feedback-btn" data-value="Belum sesuai">Belum sesuai</button>
+                </div>
+                <div class="mt-3">
+                    <label class="form-label-custom" for="resultExploreMore">Apa yang ingin kamu eksplorasi lebih lanjut?</label>
+                    <input type="text" class="form-control-custom" id="resultExploreMore" placeholder="Tuliskan…" />
+                </div>
+            </div>
+
+            <!-- next step -->
+            <div class="section-panel">
+                <h5 class="mb-2">📌 Langkah Saya Berikutnya</h5>
+                <div class="checkbox-grid" id="nextStepChecklist">
+                    <label class="checkbox-item" data-value="Mencari informasi SMA/SMK">
+                        <span class="check-icon"></span> Mencari informasi SMA/SMK
+                    </label>
+                    <label class="checkbox-item" data-value="Membandingkan beberapa pilihan">
+                        <span class="check-icon"></span> Membandingkan beberapa pilihan
+                    </label>
+                    <label class="checkbox-item" data-value="Berdiskusi dengan orang tua">
+                        <span class="check-icon"></span> Berdiskusi dengan orang tua
+                    </label>
+                    <label class="checkbox-item" data-value="Berdiskusi dengan guru BK">
+                        <span class="check-icon"></span> Berdiskusi dengan guru BK
+                    </label>
+                    <label class="checkbox-item" data-value="Mengunjungi website sekolah">
+                        <span class="check-icon"></span> Mengunjungi website sekolah
+                    </label>
+                    <label class="checkbox-item" data-value="Mencari informasi bidang yang diminati">
+                        <span class="check-icon"></span> Mencari informasi bidang yang diminati
+                    </label>
+                </div>
+            </div>
+
+            <!-- tombol hasil -->
+            <div class="d-flex flex-wrap gap-2 mt-3 no-print">
+                <button class="btn btn-primary-custom flex-fill" id="resultPrintBtn"><i class="bi bi-printer me-2"></i> Cetak Hasil</button>
+                <button class="btn btn-outline-custom flex-fill" id="resultSaveBtn"><i class="bi bi-download me-2"></i> Simpan Hasil</button>
+                <button class="btn btn-ghost flex-fill" id="resultResetBtn" style="color:#dc2626;"><i class="bi bi-arrow-counterclockwise me-2"></i> Ulangi Asesmen</button>
+            </div>
+
+            <div class="app-footer no-print">
+                <strong>Asesmen Eksplorasi Pendidikan Kelas IX</strong><br />
+                <span style="font-size:0.75rem;">Kenali diri. Eksplorasi pilihan. Rencanakan langkah.</span><br />
+                <span style="font-size:0.7rem;">© 2026</span>
+            </div>
+        </section>
+
+        <!-- hidden: error toast -->
+        <div id="toastMessage" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 24px;border-radius:12px;font-weight:500;font-size:0.9rem;box-shadow:0 8px 32px rgba(0,0,0,0.2);z-index:9999;display:none;max-width:90%;text-align:center;pointer-events:none;">
+        </div>
+    </main>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        /* =============================================================
+           DATA
+           ============================================================= */
+
+        // Domain minat (8 domain, masing-masing 3 item = 24 item)
+        const INTEREST_DOMAINS = [
+            { id: 'teknologi', label: 'Teknologi & Informatika' },
+            { id: 'teknik', label: 'Teknik & Rekayasa' },
+            { id: 'sains', label: 'Sains & Penelitian' },
+            { id: 'kesehatan', label: 'Kesehatan & Medis' },
+            { id: 'bisnis', label: 'Bisnis & Kewirausahaan' },
+            { id: 'sosial', label: 'Sosial & Masyarakat' },
+            { id: 'kreatif', label: 'Kreatif & Seni' },
+            { id: 'lingkungan', label: 'Lingkungan & Alam' }
+        ];
+
+        const INTEREST_ITEMS = [
+            // Teknologi
+            { domain: 'teknologi', text: 'Saya senang membuat atau mencoba sesuatu menggunakan komputer.' },
+            { domain: 'teknologi', text: 'Saya tertarik mempelajari cara kerja perangkat elektronik.' },
+            { domain: 'teknologi', text: 'Saya suka mencoba aplikasi atau game baru di ponsel/komputer.' },
+            // Teknik
+            { domain: 'teknik', text: 'Saya senang merakit atau memperbaiki barang-barang rusak.' },
+            { domain: 'teknik', text: 'Saya tertarik dengan cara kerja mesin atau kendaraan.' },
+            { domain: 'teknik', text: 'Saya suka membuat desain atau gambar teknis.' },
+            // Sains
+            { domain: 'sains', text: 'Saya senang melakukan percobaan atau eksperimen.' },
+            { domain: 'sains', text: 'Saya tertarik mempelajari fenomena alam di sekitar saya.' },
+            { domain: 'sains', text: 'Saya suka mencari tahu jawaban dari pertanyaan "mengapa" dan "bagaimana".' },
+            // Kesehatan
+            { domain: 'kesehatan', text: 'Saya tertarik mempelajari cara tubuh manusia bekerja.' },
+            { domain: 'kesehatan', text: 'Saya suka membantu orang yang sedang sakit atau kesulitan.' },
+            { domain: 'kesehatan', text: 'Saya ingin memahami cara menjaga kesehatan diri dan orang lain.' },
+            // Bisnis
+            { domain: 'bisnis', text: 'Saya tertarik dengan cara orang menghasilkan uang.' },
+            { domain: 'bisnis', text: 'Saya memiliki ide untuk membuat usaha atau produk.' },
+            { domain: 'bisnis', text: 'Saya suka mengatur dan merencanakan kegiatan.' },
+            // Sosial
+            { domain: 'sosial', text: 'Saya senang membantu orang lain yang membutuhkan.' },
+            { domain: 'sosial', text: 'Saya tertarik pada isu-isu sosial di masyarakat.' },
+            { domain: 'sosial', text: 'Saya suka bekerja dalam kelompok dan berinteraksi dengan banyak orang.' },
+            // Kreatif
+            { domain: 'kreatif', text: 'Saya senang menggambar, melukis, atau membuat karya seni.' },
+            { domain: 'kreatif', text: 'Saya tertarik pada desain, fotografi, atau videografi.' },
+            { domain: 'kreatif', text: 'Saya suka menulis cerita, puisi, atau lagu.' },
+            // Lingkungan
+            { domain: 'lingkungan', text: 'Saya peduli pada kelestarian alam dan lingkungan.' },
+            { domain: 'lingkungan', text: 'Saya senang berada di alam terbuka seperti gunung atau pantai.' },
+            { domain: 'lingkungan', text: 'Saya ingin belajar tentang cara melindungi lingkungan.' }
+        ];
+
+        // Potensi (15 item)
+        const POTENSI_ITEMS = [
+            { aspect: 'logika', text: 'Saya dapat menemukan pola dalam urutan angka atau gambar.' },
+            { aspect: 'logika', text: 'Saya mudah menarik kesimpulan dari informasi yang tersedia.' },
+            { aspect: 'numerik', text: 'Saya mahir dalam perhitungan matematika sehari-hari.' },
+            { aspect: 'numerik', text: 'Saya cepat memahami data dalam bentuk angka.' },
+            { aspect: 'verbal', text: 'Saya mudah memahami bacaan dan menangkap ide utama.' },
+            { aspect: 'verbal', text: 'Saya dapat menyampaikan pendapat dengan jelas dan terstruktur.' },
+            { aspect: 'analisis', text: 'Saya dapat memecah masalah menjadi bagian-bagian kecil.' },
+            { aspect: 'analisis', text: 'Saya suka mencari tahu penyebab dari suatu kejadian.' },
+            { aspect: 'pemecahan', text: 'Saya dapat menemukan solusi untuk masalah yang rumit.' },
+            { aspect: 'pemecahan', text: 'Saya tetap tenang saat menghadapi tantangan.' },
+            { aspect: 'pola', text: 'Saya mudah melihat hubungan sebab-akibat.' },
+            { aspect: 'pola', text: 'Saya dapat mengurutkan kejadian secara logis.' },
+            { aspect: 'spasial', text: 'Saya dapat membayangkan bentuk 3D dalam pikiran saya.' },
+            { aspect: 'spasial', text: 'Saya pandai membaca peta atau denah.' },
+            { aspect: 'ketelitian', text: 'Saya teliti dalam mengerjakan tugas-tugas detail.' }
+        ];
+
+        // Preferensi aktivitas (10 item)
+        const PREFERENSI_ITEMS = [
+            { id: 'praktik', label: 'Praktik', text: 'Saya senang melakukan kegiatan langsung (praktik).' },
+            { id: 'analisis', label: 'Analisis', text: 'Saya suka menganalisis data atau informasi.' },
+            { id: 'membuat', label: 'Membuat', text: 'Saya suka membuat sesuatu yang baru (karya/produk).' },
+            { id: 'komunikasi', label: 'Komunikasi', text: 'Saya senang berbicara dan berkomunikasi dengan orang lain.' },
+            { id: 'membantu', label: 'Membantu', text: 'Saya senang membantu orang lain yang membutuhkan.' },
+            { id: 'memimpin', label: 'Memimpin', text: 'Saya senang memimpin dan mengarahkan orang lain.' },
+            { id: 'teknologi', label: 'Teknologi', text: 'Saya suka menggunakan teknologi dalam kegiatan sehari-hari.' },
+            { id: 'tim', label: 'Kerja Tim', text: 'Saya lebih suka bekerja dalam tim daripada sendiri.' },
+            { id: 'mandiri', label: 'Kerja Mandiri', text: 'Saya dapat bekerja dengan baik secara mandiri.' },
+            { id: 'eksplorasi', label: 'Eksplorasi', text: 'Saya suka mencoba hal-hal baru dan mengeksplorasi.' }
+        ];
+
+        // Aspirasi (10 item)
+        const ASPIRASI_ITEMS = [
+            { id: 'cita_cita', text: 'Apa cita-cita atau impianmu di masa depan?', type: 'text' },
+            { id: 'bidang_ketertarikan', text: 'Bidang apa yang paling menarik perhatianmu saat ini?', type: 'text' },
+            { id: 'lanjut_studi', text: 'Apakah kamu berencana melanjutkan studi ke SMA atau SMK?', type: 'select',
+            options: ['SMA', 'SMK', 'Belum tahu', 'Lainnya'] },
+            { id: 'alasan_pilihan', text: 'Apa alasan utama memilih jalur pendidikan tersebut?', type: 'text' },
+            { id: 'peran_orangtua', text: 'Apa harapan orang tua atau keluargamu untuk pendidikanmu?', type: 'text' },
+            { id: 'inspirasi', text: 'Siapa atau apa yang menginspirasi dirimu?', type: 'text' },
+            { id: 'keahlian_ingin', text: 'Keahlian apa yang ingin kamu kembangkan?', type: 'text' },
+            { id: 'lingkungan_belajar', text: 'Lingkungan belajar seperti apa yang kamu sukai?', type: 'select', options: [
+                    'Tenang dan fokus', 'Aktif dan kolaboratif', 'Terstruktur dan teratur', 'Bebas dan kreatif'
+                ] },
+            { id: 'tantangan', text: 'Apa tantangan terbesar yang kamu hadapi dalam memilih pendidikan lanjutan?',
+            type: 'text' },
+            { id: 'harapan', text: 'Apa harapanmu setelah menyelesaikan pendidikan menengah?', type: 'text' }
+        ];
+
+        // Kesiapan memilih (8 item)
+        const KESIAPAN_ITEMS = [
+            { text: 'Saya sudah memiliki gambaran tentang jurusan yang saya minati.' },
+            { text: 'Saya sudah mencari informasi tentang SMA/SMK yang sesuai.' },
+            { text: 'Saya sudah berdiskusi dengan orang tua tentang pilihan pendidikan.' },
+            { text: 'Saya sudah berdiskusi dengan guru BK tentang pilihan pendidikan.' },
+            { text: 'Saya merasa yakin dengan pilihan pendidikan yang akan saya ambil.' },
+            { text: 'Saya mengetahui perbedaan antara SMA dan SMK.' },
+            { text: 'Saya siap dengan tantangan yang akan dihadapi di jenjang berikutnya.' },
+            { text: 'Saya memiliki rencana untuk mencapai tujuan pendidikan saya.' }
+        ];
+
+        // Skala untuk minat, potensi, preferensi, kesiapan
+        const SCALE_4 = [
+            { value: 1, label: 'Sangat Tidak Suka' },
+            { value: 2, label: 'Tidak Suka' },
+            { value: 3, label: 'Suka' },
+            { value: 4, label: 'Sangat Suka' }
+        ];
+
+        const SCALE_POTENSI = [
+            { value: 1, label: 'Sangat Kurang' },
+            { value: 2, label: 'Kurang' },
+            { value: 3, label: 'Baik' },
+            { value: 4, label: 'Sangat Baik' }
+        ];
+
+        const SCALE_KESIAPAN = [
+            { value: 1, label: 'Sangat Tidak Setuju' },
+            { value: 2, label: 'Tidak Setuju' },
+            { value: 3, label: 'Setuju' },
+            { value: 4, label: 'Sangat Setuju' }
+        ];
+
+        // Gabungkan semua data untuk referensi
+        const APP_DATA = {
+            interestDomains: INTEREST_DOMAINS,
+            interestItems: INTEREST_ITEMS,
+            potensiItems: POTENSI_ITEMS,
+            preferensiItems: PREFERENSI_ITEMS,
+            aspirasiItems: ASPIRASI_ITEMS,
+            kesiapanItems: KESIAPAN_ITEMS,
+            scale4: SCALE_4,
+            scalePotensi: SCALE_POTENSI,
+            scaleKesiapan: SCALE_KESIAPAN
+        };
+
+        /* =============================================================
+           STATE
+           ============================================================= */
+
+        const STATE = {
+            // identity
+            identity: { name: '', class: '', school: '' },
+
+            // answers
+            minat: [], // array of { questionIndex, value }
+            potensi: [], // array of { questionIndex, value }
+            preferensi: [], // array of { questionIndex, value }
+            aspirasi: [], // array of { questionIndex, value } (for select/text)
+            kesiapan: [], // array of { questionIndex, value }
+            refleksi: {} // { q1, q2, q3, q4 }
+
+            // navigation state
+        };
+
+        // Current section, question index, etc.
+        let currentSection = 'landing'; // landing | identity | instructions | assessment | transition | refleksi | result
+        let currentAssessmentSection = 'minat'; // minat | potensi | preferensi | aspirasi | kesiapan
+        let currentQuestionIndex = 0;
+
+        // Assessment sections order
+        const ASSESSMENT_SECTIONS = ['minat', 'potensi', 'preferensi', 'aspirasi', 'kesiapan'];
+        const ASSESSMENT_SECTION_LABELS = {
+            minat: 'Minat',
+            potensi: 'Potensi',
+            preferensi: 'Preferensi Aktivitas',
+            aspirasi: 'Aspirasi',
+            kesiapan: 'Kesiapan Memilih'
+        };
+        const ASSESSMENT_SECTION_ICONS = {
+            minat: 'bi-heart',
+            potensi: 'bi-brain',
+            preferensi: 'bi-activity',
+            aspirasi: 'bi-binoculars',
+            kesiapan: 'bi-check-circle'
+        };
+
+        // Total questions per section
+        function getSectionTotal(section) {
+            switch (section) {
+                case 'minat':
+                    return INTEREST_ITEMS.length;
+                case 'potensi':
+                    return POTENSI_ITEMS.length;
+                case 'preferensi':
+                    return PREFERENSI_ITEMS.length;
+                case 'aspirasi':
+                    return ASPIRASI_ITEMS.length;
+                case 'kesiapan':
+                    return KESIAPAN_ITEMS.length;
+                default:
+                    return 0;
+            }
+        }
+
+        function getSectionItems(section) {
+            switch (section) {
+                case 'minat':
+                    return INTEREST_ITEMS;
+                case 'potensi':
+                    return POTENSI_ITEMS;
+                case 'preferensi':
+                    return PREFERENSI_ITEMS;
+                case 'aspirasi':
+                    return ASPIRASI_ITEMS;
+                case 'kesiapan':
+                    return KESIAPAN_ITEMS;
+                default:
+                    return [];
+            }
+        }
+
+        function getSectionScale(section) {
+            switch (section) {
+                case 'minat':
+                    return SCALE_4;
+                case 'potensi':
+                    return SCALE_POTENSI;
+                case 'preferensi':
+                    return SCALE_4;
+                case 'aspirasi':
+                    return null; // special handling
+                case 'kesiapan':
+                    return SCALE_KESIAPAN;
+                default:
+                    return SCALE_4;
+            }
+        }
+
+        function getSectionAnswers(section) {
+            switch (section) {
+                case 'minat':
+                    return STATE.minat;
+                case 'potensi':
+                    return STATE.potensi;
+                case 'preferensi':
+                    return STATE.preferensi;
+                case 'aspirasi':
+                    return STATE.aspirasi;
+                case 'kesiapan':
+                    return STATE.kesiapan;
+                default:
+                    return [];
+            }
+        }
+
+        function setSectionAnswer(section, index, value) {
+            const arr = getSectionAnswers(section);
+            const existing = arr.find(a => a.questionIndex === index);
+            if (existing) {
+                existing.value = value;
+            } else {
+                arr.push({ questionIndex: index, value });
+            }
+            saveToLocalStorage();
+        }
+
+        function getSectionAnswer(section, index) {
+            const arr = getSectionAnswers(section);
+            const found = arr.find(a => a.questionIndex === index);
+            return found ? found.value : null;
+        }
+
+        // Total assessment progress
+        function getTotalQuestions() {
+            return INTEREST_ITEMS.length + POTENSI_ITEMS.length + PREFERENSI_ITEMS.length +
+                ASPIRASI_ITEMS.length + KESIAPAN_ITEMS.length;
+        }
+
+        function getAnsweredCount() {
+            let count = 0;
+            count += STATE.minat.length;
+            count += STATE.potensi.length;
+            count += STATE.preferensi.length;
+            count += STATE.aspirasi.length;
+            count += STATE.kesiapan.length;
+            // refleksi not counted in progress
+            return count;
+        }
+
+        /* =============================================================
+           STORAGE (localStorage)
+           ============================================================= */
+
+        const STORAGE_KEY = 'eksplorasi_ix_data';
+
+        function saveToLocalStorage() {
+            try {
+                const payload = {
+                    identity: STATE.identity,
+                    minat: STATE.minat,
+                    potensi: STATE.potensi,
+                    preferensi: STATE.preferensi,
+                    aspirasi: STATE.aspirasi,
+                    kesiapan: STATE.kesiapan,
+                    refleksi: STATE.refleksi,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) { /* ignore */ }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                STATE.identity = data.identity || { name: '', class: '', school: '' };
+                STATE.minat = data.minat || [];
+                STATE.potensi = data.potensi || [];
+                STATE.preferensi = data.preferensi || [];
+                STATE.aspirasi = data.aspirasi || [];
+                STATE.kesiapan = data.kesiapan || [];
+                STATE.refleksi = data.refleksi || {};
+                return true;
+            } catch (_) { return false; }
+        }
+
+        function clearLocalStorage() {
+            localStorage.removeItem(STORAGE_KEY);
+            // Reset state
+            STATE.identity = { name: '', class: '', school: '' };
+            STATE.minat = [];
+            STATE.potensi = [];
+            STATE.preferensi = [];
+            STATE.aspirasi = [];
+            STATE.kesiapan = [];
+            STATE.refleksi = {};
+            currentQuestionIndex = 0;
+            currentAssessmentSection = 'minat';
+        }
+
+        /* =============================================================
+           NAVIGATION & UI HELPERS
+           ============================================================= */
+
+        function showToast(msg, duration = 2500) {
+            const el = document.getElementById('toastMessage');
+            el.textContent = msg;
+            el.style.display = 'block';
+            clearTimeout(el._toastTimer);
+            el._toastTimer = setTimeout(() => { el.style.display = 'none'; }, duration);
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('[id^="section-"]').forEach(el => {
+                el.classList.add('hidden-section');
+                el.classList.remove('fade-in', 'slide-up');
+            });
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden-section');
+                target.classList.add('fade-in');
+            }
+            currentSection = sectionId;
+
+            // Update nav
+            document.querySelectorAll('.nav-link[data-section]').forEach(el => {
+                el.classList.toggle('active', el.dataset.section === sectionId);
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =============================================================
+           RENDER: LANDING
+           ============================================================= */
+
+        function renderLanding() {
+            // already static
+        }
+
+        /* =============================================================
+           RENDER: IDENTITY
+           ============================================================= */
+
+        function renderIdentity() {
+            const nameInput = document.getElementById('inputName');
+            const classInput = document.getElementById('inputClass');
+            const schoolInput = document.getElementById('inputSchool');
+            if (STATE.identity.name) nameInput.value = STATE.identity.name;
+            if (STATE.identity.class) classInput.value = STATE.identity.class;
+            if (STATE.identity.school) schoolInput.value = STATE.identity.school;
+        }
+
+        /* =============================================================
+           RENDER: ASSESSMENT
+           ============================================================= */
+
+        function renderAssessment() {
+            const section = currentAssessmentSection;
+            const items = getSectionItems(section);
+            const total = items.length;
+            const index = currentQuestionIndex;
+
+            if (index < 0 || index >= total) {
+                // If all questions answered in this section, move to next section or transition
+                if (index >= total) {
+                    // Move to next section
+                    const idx = ASSESSMENT_SECTIONS.indexOf(section);
+                    if (idx < ASSESSMENT_SECTIONS.length - 1) {
+                        showTransition(ASSESSMENT_SECTIONS[idx + 1]);
+                    } else {
+                        // All assessment done, go to refleksi
+                        showSection('refleksi');
+                        renderRefleksi();
+                    }
+                    return;
+                }
+                if (index < 0) { currentQuestionIndex = 0; return; }
+            }
+
+            const item = items[index];
+            const scale = getSectionScale(section);
+            const answers = getSectionAnswers(section);
+            const selectedValue = getSectionAnswer(section, index);
+
+            // Progress
+            updateAssessmentProgress(section);
+
+            // Question content
+            const container = document.getElementById('assessmentQuestionContent');
+            let html = '';
+
+            // Section badge
+            const sectionIdx = ASSESSMENT_SECTIONS.indexOf(section) + 1;
+            html += `<div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="section-badge"><i class="bi ${ASSESSMENT_SECTION_ICONS[section]} me-1"></i> ${ASSESSMENT_SECTION_LABELS[section]}</span>
+                        <span style="font-size:0.75rem;color:var(--text-light);">Bagian ${sectionIdx} / ${ASSESSMENT_SECTIONS.length}</span>
+                    </div>`;
+
+            if (section === 'aspirasi') {
+                // Aspirasi has special rendering (text/select)
+                const q = ASPIRASI_ITEMS[index];
+                html += `<div class="question-number">${String(index + 1).padStart(2,'0')}</div>
+                            <div class="question-text">${q.text}</div>`;
+                if (q.type === 'select') {
+                    html += `<div class="option-grid">`;
+                    q.options.forEach(opt => {
+                        const sel = (selectedValue === opt) ? 'selected' : '';
+                        html += `<div class="option-item ${sel}" data-value="${opt}" onclick="selectOption(this, 'aspirasi', ${index})">
+                                    <span class="option-radio"><span class="dot"></span></span>
+                                    <span class="option-label">${opt}</span>
+                                </div>`;
+                    });
+                    html += `</div>`;
+                } else {
+                    // text input
+                    const val = selectedValue || '';
+                    html += `<textarea class="reflection-textarea" id="aspirasiTextInput" rows="3" placeholder="Tuliskan jawabanmu…">${val}</textarea>`;
+                    html += `<div style="margin-top:6px;font-size:0.75rem;color:var(--text-light);">Ketik jawabanmu dengan jujur.</div>`;
+                }
+            } else {
+                // Standard scale options
+                html += `<div class="question-number">${String(index + 1).padStart(2,'0')}</div>
+                            <div class="question-text">${item.text}</div>
+                            <div class="option-grid">`;
+                scale.forEach(opt => {
+                    const sel = (selectedValue === opt.value) ? 'selected' : '';
+                    html += `<div class="option-item ${sel}" data-value="${opt.value}" onclick="selectOption(this, '${section}', ${index})">
+                                <span class="option-radio"><span class="dot"></span></span>
+                                <span class="option-label">${opt.label}</span>
+                            </div>`;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+
+            // For aspirasi text input, save on change
+            const textInput = document.getElementById('aspirasiTextInput');
+            if (textInput) {
+                textInput.addEventListener('input', function() {
+                    setSectionAnswer('aspirasi', index, this.value);
+                    updateAssessmentProgress('aspirasi');
+                    updateNavButtons('aspirasi');
+                });
+            }
+
+            // Update nav buttons
+            updateNavButtons(section);
+
+            // Show section
+            showSection('assessment');
+        }
+
+        function selectOption(el, section, index) {
+            const rawValue = el.dataset.value;
+            let value;
+            if (section === 'aspirasi') {
+                value = rawValue; // simpan sebagai string
+            } else {
+                value = parseInt(rawValue, 10);
+                if (isNaN(value)) return;
+            }
+
+            // Hapus status selected dari saudara
+            const parent = el.parentElement;
+            parent.querySelectorAll('.option-item').forEach(child => {
+                child.classList.remove('selected');
+            });
+            el.classList.add('selected');
+
+            setSectionAnswer(section, index, value);
+            updateAssessmentProgress(section);
+            updateNavButtons(section);
+        }
+
+        // Expose to global for onclick
+        window.selectOption = selectOption;
+
+        function updateAssessmentProgress(section) {
+            const total = getTotalQuestions();
+            const answered = getAnsweredCount();
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            const bar = document.getElementById('assessmentProgressBar');
+            const text = document.getElementById('assessmentProgressText');
+            const counter = document.getElementById('assessmentQuestionCounter');
+            const sectionLabel = document.getElementById('assessmentSectionLabel');
+
+            bar.style.width = Math.min(pct, 100) + '%';
+            text.textContent = Math.min(pct, 100) + '%';
+
+            // Section-specific info
+            const items = getSectionItems(section);
+            const totalItems = items.length;
+            const idx = currentQuestionIndex;
+            const answeredInSection = getSectionAnswers(section).length;
+            counter.textContent = `${Math.min(idx + 1, totalItems)} dari ${totalItems} · ${answeredInSection} terjawab`;
+
+            sectionLabel.textContent = ASSESSMENT_SECTION_LABELS[section] || 'Asesmen';
+
+            // section counter
+            const sectIdx = ASSESSMENT_SECTIONS.indexOf(section) + 1;
+            document.getElementById('assessmentSectionCounter').textContent =
+                `Bagian ${sectIdx} / ${ASSESSMENT_SECTIONS.length}`;
+        }
+
+        function updateNavButtons(section) {
+            const items = getSectionItems(section);
+            const total = items.length;
+            const idx = currentQuestionIndex;
+            const answers = getSectionAnswers(section);
+            const hasAnswer = getSectionAnswer(section, idx) !== null;
+
+            const prevBtn = document.getElementById('assessmentPrevBtn');
+            const nextBtn = document.getElementById('assessmentNextBtn');
+
+            // For aspirasi text, check if text input has value
+            let isAnswered = hasAnswer;
+            if (section === 'aspirasi') {
+                const textInput = document.getElementById('aspirasiTextInput');
+                if (textInput && textInput.value.trim() !== '') {
+                    isAnswered = true;
+                }
+                // For select, hasAnswer already includes string value
+            }
+
+            prevBtn.disabled = (idx === 0);
+
+            // Next button: enabled if answered
+            nextBtn.disabled = !isAnswered;
+
+            // Change text on last question
+            const isLast = (idx === total - 1);
+            const isLastSection = (ASSESSMENT_SECTIONS.indexOf(section) === ASSESSMENT_SECTIONS.length - 1);
+            if (isLast && isLastSection) {
+                nextBtn.innerHTML = 'Selesaikan Bagian <i class="bi bi-check-circle ms-1"></i>';
+            } else if (isLast) {
+                nextBtn.innerHTML = 'Lanjutkan <i class="bi bi-arrow-right ms-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'Berikutnya <i class="bi bi-chevron-right ms-1"></i>';
+            }
+        }
+
+        /* =============================================================
+           RENDER: TRANSITION
+           ============================================================= */
+
+        let transitionTarget = '';
+
+        function showTransition(nextSection) {
+            transitionTarget = nextSection;
+            const label = ASSESSMENT_SECTION_LABELS[nextSection] || 'Bagian Berikutnya';
+            const icon = ASSESSMENT_SECTION_ICONS[nextSection] || 'bi-arrow-right-circle-fill';
+
+            let desc = 'Mari lanjutkan eksplorasi dirimu.';
+            const tips = {
+                minat: 'Jawablah sesuai dengan dirimu, tidak ada jawaban salah.',
+                potensi: 'Tidak perlu sempurna. Kerjakan sesuai kemampuanmu.',
+                preferensi: 'Pilih aktivitas yang benar-benar kamu sukai.',
+                aspirasi: 'Tuliskan mimpi dan harapanmu dengan jujur.',
+                kesiapan: 'Pilih perasaan yang paling mendekati dirimu.'
+            };
+            if (tips[nextSection]) desc = tips[nextSection];
+
+            document.getElementById('transitionTitle').textContent = label;
+            document.getElementById('transitionDesc').textContent = desc;
+            document.getElementById('transitionStartBtn').innerHTML =
+                `<i class="bi ${icon} me-2"></i> Mulai Bagian`;
+
+            showSection('transition');
+        }
+
+        /* =============================================================
+           RENDER: REFLEKSI
+           ============================================================= */
+
+        function renderRefleksi() {
+            const container = document.getElementById('refleksiQuestions');
+            const questions = [
+                { id: 'q1', label: 'Bidang apa yang paling menarik bagi saya?', placeholder: 'Tuliskan bidang yang menarik…' },
+                { id: 'q2', label: 'Mengapa bidang tersebut menarik bagi saya?', placeholder: 'Tuliskan alasannya…' },
+                { id: 'q3', label: 'Apa yang masih membuat saya bingung?', placeholder: 'Tuliskan kebingunganmu…' },
+                { id: 'q4', label: 'Apa yang ingin saya cari tahu setelah asesmen ini?', placeholder: 'Tuliskan rencanamu…' }
+            ];
+
+            let html = '';
+            questions.forEach((q, i) => {
+                const val = STATE.refleksi[q.id] || '';
+                html += `<div class="mb-3">
+                            <label class="form-label-custom">${i+1}. ${q.label}</label>
+                            <textarea class="reflection-textarea" data-refleksi-id="${q.id}" rows="3" placeholder="${q.placeholder}">${val}</textarea>
+                        </div>`;
+            });
+            container.innerHTML = html;
+
+            // Auto-save on input
+            container.querySelectorAll('textarea[data-refleksi-id]').forEach(ta => {
+                ta.addEventListener('input', function() {
+                    STATE.refleksi[this.dataset.refleksiId] = this.value;
+                    saveToLocalStorage();
+                });
+            });
+
+            showSection('refleksi');
+        }
+
+        /* =============================================================
+           RENDER: RESULT
+           ============================================================= */
+
+        function renderResult() {
+            // Show identity
+            document.getElementById('resultNameDisplay').textContent = STATE.identity.name || '—';
+            document.getElementById('resultClassDisplay').textContent = STATE.identity.class || '—';
+            document.getElementById('resultSchoolDisplay').textContent = STATE.identity.school || '—';
+
+            // Compute scores
+            const minatScores = computeMinatScores();
+            const potensiScores = computePotensiScores();
+            const preferensiScores = computePreferensiScores();
+            const kesiapanScore = computeKesiapanScore();
+
+            // Minat utama
+            const topMinat = getTopMinat(minatScores);
+            if (topMinat) {
+                document.getElementById('resultMinatUtama').textContent = topMinat.label;
+                const level = topMinat.score >= 3.5 ? 'Tinggi' : topMinat.score >= 2.5 ? 'Sedang' : 'Rendah';
+                document.getElementById('resultMinatTingkat').textContent = `Tingkat: ${level} (${topMinat.score.toFixed(1)})`;
+            } else {
+                document.getElementById('resultMinatUtama').textContent = '—';
+                document.getElementById('resultMinatTingkat').textContent = 'Tingkat: —';
+            }
+
+            // Kesiapan
+            const kesiapanLabel = kesiapanScore >= 3.5 ? 'Sangat Siap' : kesiapanScore >= 2.5 ? 'Cukup Siap' : kesiapanScore >=
+                1.5 ? 'Kurang Siap' : 'Belum Siap';
+            document.getElementById('resultKesiapan').textContent = kesiapanLabel;
+
+            // Potensi list
+            const potensiContainer = document.getElementById('resultPotensiList');
+            potensiContainer.innerHTML = '';
+            const potensiLabels = {
+                logika: 'Logika',
+                numerik: 'Numerik',
+                verbal: 'Verbal',
+                analisis: 'Analisis',
+                pemecahan: 'Pemecahan Masalah',
+                pola: 'Pola',
+                spasial: 'Spasial',
+                ketelitian: 'Ketelitian'
+            };
+            Object.keys(potensiScores).forEach(aspect => {
+                const score = potensiScores[aspect];
+                const label = potensiLabels[aspect] || aspect;
+                const level = score >= 3.5 ? 'Sangat Baik' : score >= 2.5 ? 'Baik' : score >= 1.5 ? 'Kurang' :
+                    'Sangat Kurang';
+                const color = score >= 3.5 ? 'var(--primary)' : score >= 2.5 ? '#059669' : '#f59e0b';
+                const pill = document.createElement('span');
+                pill.className = 'pill-tag';
+                pill.style.background = color + '20';
+                pill.style.color = color;
+                pill.textContent = `${label} — ${level}`;
+                potensiContainer.appendChild(pill);
+            });
+
+            // Preferensi aktivitas
+            const prefText = getPreferensiText(preferensiScores);
+            document.getElementById('resultPreferensi').textContent = prefText;
+
+            // Top 3 bidang
+            renderTop3(minatScores, potensiScores);
+
+            // Charts
+            renderRadarChart(minatScores);
+            renderBarChart(potensiScores);
+
+            // Load saved feedback/next steps
+            loadResultUI();
+
+            showSection('result');
+        }
+
+        /* =============================================================
+           SCORING FUNCTIONS
+           ============================================================= */
+
+        function computeMinatScores() {
+            const scores = {};
+            INTEREST_DOMAINS.forEach(d => { scores[d.id] = { total: 0, count: 0 }; });
+
+            STATE.minat.forEach(a => {
+                const item = INTEREST_ITEMS[a.questionIndex];
+                if (item) {
+                    const domain = item.domain;
+                    if (scores[domain]) {
+                        scores[domain].total += a.value;
+                        scores[domain].count += 1;
+                    }
+                }
+            });
+
+            const result = {};
+            INTEREST_DOMAINS.forEach(d => {
+                const data = scores[d.id];
+                result[d.id] = data.count > 0 ? data.total / data.count : 0;
+            });
+            return result;
+        }
+
+        function computePotensiScores() {
+            const scores = {};
+            const aspects = ['logika', 'numerik', 'verbal', 'analisis', 'pemecahan', 'pola', 'spasial', 'ketelitian'];
+            aspects.forEach(a => { scores[a] = { total: 0, count: 0 }; });
+
+            STATE.potensi.forEach(a => {
+                const item = POTENSI_ITEMS[a.questionIndex];
+                if (item) {
+                    const aspect = item.aspect;
+                    if (scores[aspect]) {
+                        scores[aspect].total += a.value;
+                        scores[aspect].count += 1;
+                    }
+                }
+            });
+
+            const result = {};
+            aspects.forEach(a => {
+                const data = scores[a];
+                result[a] = data.count > 0 ? data.total / data.count : 0;
+            });
+            return result;
+        }
+
+        function computePreferensiScores() {
+            const scores = {};
+            PREFERENSI_ITEMS.forEach(item => { scores[item.id] = 0; });
+
+            STATE.preferensi.forEach(a => {
+                const item = PREFERENSI_ITEMS[a.questionIndex];
+                if (item) {
+                    scores[item.id] = a.value;
+                }
+            });
+            return scores;
+        }
+
+        function computeKesiapanScore() {
+            let total = 0;
+            let count = 0;
+            STATE.kesiapan.forEach(a => {
+                total += a.value;
+                count += 1;
+            });
+            return count > 0 ? total / count : 0;
+        }
+
+        function getTopMinat(scores) {
+            let max = 0;
+            let top = null;
+            INTEREST_DOMAINS.forEach(d => {
+                const s = scores[d.id] || 0;
+                if (s > max) {
+                    max = s;
+                    top = { id: d.id, label: d.label, score: s };
+                }
+            });
+            return top;
+        }
+
+        function getTopNMinat(scores, n = 3) {
+            const sorted = INTEREST_DOMAINS.map(d => ({
+                id: d.id,
+                label: d.label,
+                score: scores[d.id] || 0
+            })).sort((a, b) => b.score - a.score);
+            return sorted.slice(0, n);
+        }
+
+        function getPreferensiText(scores) {
+            const sorted = PREFERENSI_ITEMS.map(item => ({
+                ...item,
+                score: scores[item.id] || 0
+            })).sort((a, b) => b.score - a.score);
+
+            const top = sorted.slice(0, 3).map(s => s.label);
+            if (top.length === 0) return 'Belum ada data preferensi.';
+            if (top.length === 1) return `Cenderung menyukai aktivitas ${top[0]}.`;
+            if (top.length === 2) return `Cenderung menyukai aktivitas ${top[0]} dan ${top[1]}.`;
+            return `Cenderung menyukai aktivitas ${top[0]}, ${top[1]}, dan ${top[2]}.`;
+        }
+
+        /* =============================================================
+           RENDER: TOP 3
+           ============================================================= */
+
+        function renderTop3(minatScores, potensiScores) {
+            const container = document.getElementById('resultTop3');
+            const top = getTopNMinat(minatScores, 3);
+
+            // Generate reasons
+            const reasons = {
+                teknologi: 'Kamu menunjukkan minat tinggi pada teknologi dan performa yang baik pada penalaran logis.',
+                teknik: 'Kamu menunjukkan ketertarikan pada aktivitas praktik dan pemecahan masalah teknis.',
+                sains: 'Kamu menunjukkan rasa ingin tahu yang besar dan kemampuan analisis yang baik.',
+                kesehatan: 'Kamu memiliki kepedulian terhadap orang lain dan minat pada ilmu biologi.',
+                bisnis: 'Kamu menunjukkan jiwa kepemimpinan dan ketertarikan pada kegiatan organisasi.',
+                sosial: 'Kamu memiliki empati tinggi dan senang berinteraksi dengan masyarakat.',
+                kreatif: 'Kamu menunjukkan bakat seni dan kemampuan berpikir inovatif.',
+                lingkungan: 'Kamu memiliki kepedulian terhadap alam dan lingkungan hidup.'
+            };
+
+            let html = '';
+            top.forEach((item, idx) => {
+                const reason = reasons[item.id] || 'Bidang ini sesuai dengan minat dan potensimu.';
+                const emojis = ['🥇', '🥈', '🥉'];
+                html += `<div class="top-card">
+                            <div class="rank">${emojis[idx] || '#' + (idx+1)}</div>
+                            <div class="name">${item.label}</div>
+                            <div class="reason">${reason}</div>
+                            <div style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">Skor minat: ${item.score.toFixed(1)}</div>
+                        </div>`;
+            });
+
+            if (top.length === 0) {
+                html = '<p class="text-muted-custom">Data minat belum cukup untuk menampilkan rekomendasi.</p>';
+            }
+            container.innerHTML = html;
+        }
+
+        /* =============================================================
+           CHARTS
+           ============================================================= */
+
+        let radarChartInstance = null;
+        let barChartInstance = null;
+
+        function renderRadarChart(scores) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (radarChartInstance) radarChartInstance.destroy();
+
+            const labels = INTEREST_DOMAINS.map(d => d.label);
+            const data = INTEREST_DOMAINS.map(d => scores[d.id] || 0);
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Minat',
+                        data: data,
+                        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                        borderColor: '#2563eb',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#2563eb',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 1,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 4,
+                            ticks: { stepSize: 1, font: { size: 9 } },
+                            grid: { color: 'rgba(0,0,0,0.06)' },
+                            angleLines: { color: 'rgba(0,0,0,0.06)' },
+                            pointLabels: { font: { size: 10, weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function renderBarChart(potensiScores) {
+            const ctx = document.getElementById('barChart').getContext('2d');
+            if (barChartInstance) barChartInstance.destroy();
+
+            const labels = {
+                logika: 'Logika',
+                numerik: 'Numerik',
+                verbal: 'Verbal',
+                analisis: 'Analisis',
+                pemecahan: 'Pemecahan',
+                pola: 'Pola',
+                spasial: 'Spasial',
+                ketelitian: 'Ketelitian'
+            };
+
+            const ordered = ['logika', 'numerik', 'verbal', 'analisis', 'pemecahan', 'pola', 'spasial', 'ketelitian'];
+            const displayLabels = ordered.map(k => labels[k] || k);
+            const data = ordered.map(k => potensiScores[k] || 0);
+
+            const colors = data.map(v => {
+                if (v >= 3.5) return '#2563eb';
+                if (v >= 2.5) return '#059669';
+                if (v >= 1.5) return '#f59e0b';
+                return '#94a3b8';
+            });
+
+            barChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: displayLabels,
+                    datasets: [{
+                        label: 'Potensi',
+                        data: data,
+                        backgroundColor: colors,
+                        borderRadius: 4,
+                        borderSkipped: false,
+                        barPercentage: 0.65
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 4,
+                            ticks: { stepSize: 1, font: { size: 9 } },
+                            grid: { color: 'rgba(0,0,0,0.06)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 9, weight: '500' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        /* =============================================================
+           RESULT UI: feedback & next steps
+           ============================================================= */
+
+        function loadResultUI() {
+            // Load saved feedback
+            const savedFeedback = localStorage.getItem('eksplorasi_ix_feedback');
+            if (savedFeedback) {
+                const fb = JSON.parse(savedFeedback);
+                if (fb.feedback) {
+                    document.querySelectorAll('.result-feedback-btn').forEach(btn => {
+                        if (btn.dataset.value === fb.feedback) {
+                            btn.classList.add('selected');
+                            btn.style.borderColor = 'var(--primary)';
+                            btn.style.background = 'var(--primary-light)';
+                        }
+                    });
+                }
+                if (fb.explore) {
+                    document.getElementById('resultExploreMore').value = fb.explore;
+                }
+                if (fb.nextSteps) {
+                    document.querySelectorAll('#nextStepChecklist .checkbox-item').forEach(el => {
+                        const val = el.dataset.value;
+                        if (fb.nextSteps.includes(val)) {
+                            el.classList.add('checked');
+                        }
+                    });
+                }
+            }
+
+            // Save on change
+            document.querySelectorAll('.result-feedback-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.result-feedback-btn').forEach(b => {
+                        b.classList.remove('selected');
+                        b.style.borderColor = '';
+                        b.style.background = '';
+                    });
+                    this.classList.add('selected');
+                    this.style.borderColor = 'var(--primary)';
+                    this.style.background = 'var(--primary-light)';
+                    saveResultFeedback();
+                });
+            });
+
+            document.getElementById('resultExploreMore').addEventListener('input', saveResultFeedback);
+
+            document.querySelectorAll('#nextStepChecklist .checkbox-item').forEach(el => {
+                el.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                    saveResultFeedback();
+                });
+            });
+        }
+
+        function saveResultFeedback() {
+            const feedback = document.querySelector('.result-feedback-btn.selected');
+            const explore = document.getElementById('resultExploreMore').value;
+            const steps = [];
+            document.querySelectorAll('#nextStepChecklist .checkbox-item.checked').forEach(el => {
+                steps.push(el.dataset.value);
+            });
+            const data = {
+                feedback: feedback ? feedback.dataset.value : '',
+                explore: explore,
+                nextSteps: steps
+            };
+            localStorage.setItem('eksplorasi_ix_feedback', JSON.stringify(data));
+        }
+
+        /* =============================================================
+           NAVIGATION EVENTS
+           ============================================================= */
+
+        // Landing start
+        document.getElementById('landingStartBtn').addEventListener('click', function() {
+            showSection('identity');
+            renderIdentity();
+        });
+
+        // Identity submit
+        document.getElementById('identityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('inputName').value.trim();
+            const cls = document.getElementById('inputClass').value.trim();
+            const school = document.getElementById('inputSchool').value.trim();
+
+            let valid = true;
+            if (!name) { document.getElementById('nameError').classList.add('show');
+                valid = false; } else { document.getElementById('nameError').classList.remove('show'); }
+            if (!cls) { document.getElementById('classError').classList.add('show');
+                valid = false; } else { document.getElementById('classError').classList.remove('show'); }
+            if (!school) { document.getElementById('schoolError').classList.add('show');
+                valid = false; } else { document.getElementById('schoolError').classList.remove('show'); }
+
+            if (!valid) return;
+
+            STATE.identity = { name, class: cls, school };
+            saveToLocalStorage();
+            showSection('instructions');
+        });
+
+        // Instructions ready
+        document.getElementById('instructionsReadyBtn').addEventListener('click', function() {
+            // Start assessment from first section
+            currentAssessmentSection = 'minat';
+            currentQuestionIndex = 0;
+            // Check if there's saved progress
+            if (STATE.minat.length > 0 || STATE.potensi.length > 0) {
+                // Resume from last answered
+                resumeAssessment();
+            } else {
+                renderAssessment();
+            }
+        });
+
+        function resumeAssessment() {
+            // Find the first section with unanswered questions
+            for (let i = 0; i < ASSESSMENT_SECTIONS.length; i++) {
+                const section = ASSESSMENT_SECTIONS[i];
+                const items = getSectionItems(section);
+                const answers = getSectionAnswers(section);
+                const answeredIndices = answers.map(a => a.questionIndex);
+                let foundUnanswered = false;
+                for (let j = 0; j < items.length; j++) {
+                    if (!answeredIndices.includes(j)) {
+                        currentAssessmentSection = section;
+                        currentQuestionIndex = j;
+                        foundUnanswered = true;
+                        break;
+                    }
+                }
+                if (foundUnanswered) break;
+                if (i === ASSESSMENT_SECTIONS.length - 1) {
+                    // All answered, go to refleksi
+                    showSection('refleksi');
+                    renderRefleksi();
+                    return;
+                }
+            }
+            renderAssessment();
+        }
+
+        // Assessment navigation: previous
+        document.getElementById('assessmentPrevBtn').addEventListener('click', function() {
+            const section = currentAssessmentSection;
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderAssessment();
+            }
+        });
+
+        // Assessment navigation: next
+        document.getElementById('assessmentNextBtn').addEventListener('click', function() {
+            const section = currentAssessmentSection;
+            const items = getSectionItems(section);
+            const total = items.length;
+
+            // Check if current question is answered
+            const hasAnswer = getSectionAnswer(section, currentQuestionIndex) !== null;
+            let isAnswered = hasAnswer;
+
+            // For aspirasi text
+            if (section === 'aspirasi') {
+                const textInput = document.getElementById('aspirasiTextInput');
+                if (textInput && textInput.value.trim() !== '') {
+                    isAnswered = true;
+                }
+            }
+
+            if (!isAnswered) {
+                showToast('Jawab pertanyaan terlebih dahulu.');
+                return;
+            }
+
+            if (currentQuestionIndex < total - 1) {
+                currentQuestionIndex++;
+                renderAssessment();
+            } else {
+                // End of section
+                const idx = ASSESSMENT_SECTIONS.indexOf(section);
+                if (idx < ASSESSMENT_SECTIONS.length - 1) {
+                    // Move to next section with transition
+                    const next = ASSESSMENT_SECTIONS[idx + 1];
+                    currentQuestionIndex = 0;
+                    showTransition(next);
+                } else {
+                    // All done, go to refleksi
+                    showSection('refleksi');
+                    renderRefleksi();
+                }
+            }
+        });
+
+        // Transition start
+        document.getElementById('transitionStartBtn').addEventListener('click', function() {
+            if (transitionTarget) {
+                currentAssessmentSection = transitionTarget;
+                currentQuestionIndex = 0;
+                renderAssessment();
+            }
+        });
+
+        // Refleksi submit
+        document.getElementById('refleksiSubmitBtn').addEventListener('click', function() {
+            // Save any unsaved refleksi
+            document.querySelectorAll('#refleksiQuestions textarea[data-refleksi-id]').forEach(ta => {
+                STATE.refleksi[ta.dataset.refleksiId] = ta.value;
+            });
+            saveToLocalStorage();
+            renderResult();
+        });
+
+        // Navbar links
+        document.querySelectorAll('.nav-link[data-section]').forEach(el => {
+            el.addEventListener('click', function() {
+                const target = this.dataset.section;
+                if (target === 'landing') showSection('landing');
+                else if (target === 'identity') {
+                    showSection('identity');
+                    renderIdentity();
+                } else if (target === 'result') {
+                    // Check if we have enough data
+                    if (STATE.minat.length > 0 || STATE.potensi.length > 0) {
+                        renderResult();
+                    } else {
+                        showToast('Belum ada data hasil. Selesaikan asesmen terlebih dahulu.');
+                    }
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden-section');
+        });
+        document.querySelectorAll('#mobileMenu .nav-link').forEach(el => {
+            el.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden-section');
+                const target = this.dataset.section;
+                if (target === 'landing') showSection('landing');
+                else if (target === 'identity') {
+                    showSection('identity');
+                    renderIdentity();
+                } else if (target === 'result') {
+                    if (STATE.minat.length > 0 || STATE.potensi.length > 0) {
+                        renderResult();
+                    } else {
+                        showToast('Belum ada data hasil. Selesaikan asesmen terlebih dahulu.');
+                    }
+                }
+            });
+        });
+
+        // Brand click
+        document.getElementById('navBrand').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSection('landing');
+        });
+
+        // Result buttons
+        document.getElementById('resultPrintBtn').addEventListener('click', function() {
+            window.print();
+        });
+
+        document.getElementById('resultSaveBtn').addEventListener('click', function() {
+            // Save current state as JSON download
+            const data = {
+                identity: STATE.identity,
+                minat: STATE.minat,
+                potensi: STATE.potensi,
+                preferensi: STATE.preferensi,
+                aspirasi: STATE.aspirasi,
+                kesiapan: STATE.kesiapan,
+                refleksi: STATE.refleksi,
+                timestamp: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `eksplorasi_ix_${STATE.identity.name || 'siswa'}_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Data berhasil disimpan!');
+        });
+
+        document.getElementById('resultResetBtn').addEventListener('click', function() {
+            if (confirm('Yakin ingin mengulangi asesmen? Semua data akan dihapus.')) {
+                clearLocalStorage();
+                localStorage.removeItem('eksplorasi_ix_feedback');
+                // Reset UI
+                currentAssessmentSection = 'minat';
+                currentQuestionIndex = 0;
+                showSection('landing');
+                showToast('Data telah direset.');
+            }
+        });
+
+        /* =============================================================
+           INIT
+           ============================================================= */
+
+        function init() {
+            // Load saved data
+            const hasData = loadFromLocalStorage();
+
+            // If identity is filled, show landing but prefill identity
+            if (hasData && STATE.identity.name) {
+                // Prefill identity form
+                renderIdentity();
+            }
+
+            // Show landing by default
+            showSection('landing');
+
+            // If there's assessment data, update progress on landing? Not needed.
+
+            console.log('🧭 Eksplorasi IX siap!');
+            console.log('Data tersimpan:', hasData ? 'Ya' : 'Tidak');
+            console.log('Jawaban minat:', STATE.minat.length);
+            console.log('Jawaban potensi:', STATE.potensi.length);
+        }
+
+        // Run
+        document.addEventListener('DOMContentLoaded', init);
+
+        /* =============================================================
+           SUBMIT ASSESSMENT ABSTRACTION (for Google Apps Script later)
+           ============================================================= */
+
+        async function submitAssessment(data) {
+            // TEMPORARY LOCAL MODE — nanti diganti dengan google.script.run
+            console.log('🚀 Data siap dikirim ke backend:', data);
+            // Simulate async
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({ success: true, message: 'Data tersimpan (simulasi).' });
+                }, 300);
+            });
+        }
+
+        // Expose for debugging
+        window.__app = {
+            STATE,
+            APP_DATA,
+            submitAssessment,
+            renderResult,
+            clearLocalStorage
+        };
+    </script>
+
+</body>
+</html>
